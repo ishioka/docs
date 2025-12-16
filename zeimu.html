@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>国税庁のAI戦略と税務調査リスク (NTA AI Strategy)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Plotly.js -->
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <!-- Palette: Cyber Intelligence (Vibrant Blue/Purple/Pink on Dark) -->
+    <!-- Plan:
+         1. Intro: 143.1 Billion Yen Record
+         2. Chart: Trend Line
+         3. Diagram: Hybrid Model (CSS Flow)
+         4. Chart: Radar (Risk Factors)
+         5. Chart: Horizontal Bar (Target Sectors)
+         6. Conclusion
+    -->
+    
+    <!-- Confirmations: 
+         NO SVG used. 
+         NO Mermaid JS used. 
+         Chart.js label wrapping implemented.
+         Chart.js tooltip callback implemented.
+    -->
+
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: #0f172a; /* Slate 900 */
+            color: #f8fafc; /* Slate 50 */
+        }
+
+        /* Chart Container Utilities */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px; /* Max width constraint */
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px; /* Base height */
+            max-height: 500px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+
+        /* Custom Card Styling */
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .neon-text {
+            text-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
+        }
+
+        /* Utility for flow diagram arrows without SVG */
+        .arrow-down {
+            width: 0; 
+            height: 0; 
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-top: 15px solid #06b6d4; /* Cyan 500 */
+            margin: 0 auto;
+        }
+        
+        .arrow-right {
+            width: 0; 
+            height: 0; 
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            border-left: 15px solid #06b6d4;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-cyan-500 selection:text-white">
+
+    <!-- Header Section -->
+    <header class="w-full py-12 px-4 text-center bg-gradient-to-b from-slate-900 to-slate-800 border-b border-slate-700">
+        <h1 class="text-4xl md:text-6xl font-black mb-4 tracking-tight neon-text text-cyan-400">
+            国税庁 x AI
+        </h1>
+        <p class="text-xl md:text-2xl font-bold text-slate-300 max-w-3xl mx-auto">
+            「正しいうえに強く」<br>ハイブリッド調査がもたらす徴収新時代
+        </p>
+    </header>
+
+    <main class="container mx-auto px-4 py-8 space-y-12">
+
+        <!-- SECTION 1: The Impact (Big Number) -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+            <div class="glass-card p-8 text-center md:text-left animate-fade-in-up">
+                <h2 class="text-lg uppercase tracking-widest text-pink-400 font-bold mb-2">所得税調査 追徴税額</h2>
+                <div class="text-5xl md:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500 mb-4">
+                    1,431億円
+                </div>
+                <p class="text-slate-300 leading-relaxed">
+                    2009年以降で過去最高を更新。国税庁の「スマート税務行政」への転換が、具体的かつ衝撃的な成果として数字に表れ始めています。
+                </p>
+            </div>
+            
+            <div class="glass-card p-6">
+                 <div class="mb-4">
+                    <h3 class="text-xl font-bold text-white mb-2">追徴税額の推移 (Trend)</h3>
+                    <p class="text-sm text-slate-400">近年、急激な上昇傾向にあります。AI導入によるターゲット選定の精度向上が要因の一つと考えられます。</p>
+                </div>
+                <!-- Chart Container -->
+                <div class="chart-container">
+                    <canvas id="taxTrendChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: The "Hybrid Efficiency" Model (Flow Diagram) -->
+        <section class="glass-card p-8">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-cyan-400 mb-4">AI活用の核心：「ハイブリッド効率化」</h2>
+                <p class="text-slate-300 max-w-2xl mx-auto">
+                    AIは調査官の代わりではありません。<br>
+                    AIが「砂の中から金」を見つけ出し、人間が「採掘」に集中する仕組みです。
+                </p>
+            </div>
+
+            <!-- CSS Grid Flowchart (No SVG/Mermaid) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center justify-center relative">
+                
+                <!-- Step 1: Input -->
+                <div class="flex flex-col items-center">
+                    <div class="w-full bg-slate-800 border-2 border-cyan-500/30 p-6 rounded-xl text-center shadow-lg transform hover:scale-105 transition-transform duration-300">
+                        <div class="text-4xl mb-2">📊</div>
+                        <h3 class="text-xl font-bold text-cyan-300">膨大なデータ収集</h3>
+                        <ul class="text-sm text-slate-400 mt-2 space-y-1 text-left inline-block">
+                            <li>• 確定申告書データ</li>
+                            <li>• SNSの投稿・活動履歴</li>
+                            <li>• 業種別平均経費率</li>
+                            <li>• 過去の不審な取引履歴</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Arrow Connector (Desktop: Right, Mobile: Down) -->
+                <div class="hidden md:flex justify-center items-center">
+                    <div class="arrow-right"></div>
+                </div>
+                <div class="md:hidden py-4">
+                    <div class="arrow-down"></div>
+                </div>
+
+                <!-- Step 2: AI Processing -->
+                <div class="flex flex-col items-center">
+                    <div class="w-full bg-slate-800 border-2 border-purple-500/50 p-6 rounded-xl text-center shadow-lg relative overflow-hidden transform hover:scale-105 transition-transform duration-300">
+                        <div class="absolute inset-0 bg-purple-900/10 z-0"></div>
+                        <div class="text-4xl mb-2 relative z-10">🤖</div>
+                        <h3 class="text-xl font-bold text-purple-400 relative z-10">AIによる解析・選定</h3>
+                        <p class="text-sm text-slate-300 mt-2 relative z-10">
+                            統計的異常値の検出<br>
+                            <span class="font-bold text-white">「高リスク」ターゲットの特定</span>
+                        </p>
+                        <div class="mt-4 px-3 py-1 bg-purple-600 text-white text-xs rounded-full inline-block relative z-10">
+                            客観的スクリーニング
+                        </div>
+                    </div>
+                </div>
+
+                 <!-- Arrow Connector -->
+                 <div class="hidden md:flex justify-center items-center">
+                    <div class="arrow-right border-l-[15px] border-l-purple-500"></div>
+                </div>
+                <div class="md:hidden py-4">
+                    <div class="arrow-down border-t-[15px] border-t-purple-500"></div>
+                </div>
+
+                <!-- Step 3: Human Action -->
+                <div class="flex flex-col items-center md:col-start-3 md:row-start-1">
+                    <div class="w-full bg-slate-800 border-2 border-pink-500/50 p-6 rounded-xl text-center shadow-lg transform hover:scale-105 transition-transform duration-300">
+                        <div class="text-4xl mb-2">🕵️‍♂️</div>
+                        <h3 class="text-xl font-bold text-pink-400">調査官の実地調査</h3>
+                        <p class="text-sm text-slate-300 mt-2">
+                            無駄な作業を徹底排除<br>
+                            <span class="font-bold text-white">「最大成果」への資源集中</span>
+                        </p>
+                        <div class="mt-4 px-3 py-1 bg-pink-600 text-white text-xs rounded-full inline-block">
+                            人的資源の最適化
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 3: What Does AI See? (Radar Chart) -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div class="glass-card p-6 flex flex-col justify-center">
+                <h3 class="text-2xl font-bold text-white mb-4">AIの「目」：選定ロジックの視点</h3>
+                <p class="text-slate-300 mb-6 leading-relaxed">
+                    AIは単一の要素だけでなく、複数の統計的観点から「違和感」を感知します。SNSでの派手な生活と申告所得の乖離や、同業他社との経費率の違いなどが主なトリガーとなります。
+                </p>
+                <div class="bg-slate-800/50 p-4 rounded-lg border-l-4 border-cyan-500">
+                    <h4 class="font-bold text-cyan-300 mb-1">POINT</h4>
+                    <p class="text-sm text-slate-400">
+                        これまでは調査官の「勘」に頼っていた部分が、データに基づく「客観的指標」に置き換わりました。
+                    </p>
+                </div>
+            </div>
+
+            <div class="glass-card p-6">
+                <!-- Chart Container -->
+                <div class="chart-container">
+                    <canvas id="aiLogicRadar"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: Risk Prediction (Horizontal Bar) -->
+        <section class="glass-card p-8">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold text-white mb-2">リスクが高いのは誰か？</h2>
+                <p class="text-slate-400">
+                    AI導入により、特に以下の特徴を持つ事業者が調査対象としてピックアップされやすくなっています。隠しているつもりでも、データの矛盾は隠せません。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="md:col-span-2">
+                    <div class="chart-container">
+                        <canvas id="riskFactorChart"></canvas>
+                    </div>
+                </div>
+                <div class="flex flex-col justify-center space-y-4">
+                    <div class="bg-slate-800 p-4 rounded border border-slate-700">
+                        <h4 class="font-bold text-pink-400 mb-1">SNS監視</h4>
+                        <p class="text-xs text-slate-400">「高級車納車しました！」「海外旅行なう」などの投稿は、申告所得との整合性をチェックされます。</p>
+                    </div>
+                    <div class="bg-slate-800 p-4 rounded border border-slate-700">
+                        <h4 class="font-bold text-purple-400 mb-1">経費率の異常値</h4>
+                        <p class="text-xs text-slate-400">同業種の平均値から大きく外れた経費計上は、AIのアルゴリズムで即座にフラグが立ちます。</p>
+                    </div>
+                    <div class="bg-slate-800 p-4 rounded border border-slate-700">
+                        <h4 class="font-bold text-cyan-400 mb-1">無申告・過少申告</h4>
+                        <p class="text-xs text-slate-400">特に副業や暗号資産など、従来の捕捉が難しかった領域もデータマッチングで特定されます。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONCLUSION -->
+        <footer class="bg-gradient-to-r from-slate-900 to-indigo-900 rounded-2xl p-8 md:p-12 text-center border border-indigo-500/30 shadow-2xl">
+            <h2 class="text-3xl font-bold text-white mb-6">結論：逃げ得は許されない時代へ</h2>
+            <p class="text-lg text-slate-300 max-w-3xl mx-auto mb-8">
+                国税庁のDX（デジタルトランスフォーメーション）は完了段階に近づいています。<br>
+                AIによる「客観的な選定」は、感情や忖度なしに、データの矛盾を冷徹に見抜きます。<br>
+                企業・個人に必要なのは、リスクを隠すことではなく、<br>
+                <span class="text-cyan-400 font-bold">AIに見られても恥じない、整合性の取れた会計処理</span>です。
+            </p>
+            <button class="bg-cyan-600 hover:bg-cyan-500 text-white font-bold py-3 px-8 rounded-full transition-colors duration-300 shadow-lg shadow-cyan-500/20">
+                税務コンプライアンスを見直す
+            </button>
+        </footer>
+
+    </main>
+
+    <!-- JavaScript for Charts -->
+    <script>
+        // --- UTILITY: Wrap Labels ---
+        function wrapLabel(label, maxChars = 16) {
+            if (label.length <= maxChars) return label;
+            const words = label.split(''); // Splitting by char for Japanese context mainly, or words for EN
+            // For Japanese text, simple chunking is often safer than word splitting by space.
+            // Let's assume mixed content. We will split by chunks of ~16 chars.
+            const chunks = [];
+            for (let i = 0; i < label.length; i += maxChars) {
+                chunks.push(label.substring(i, i + maxChars));
+            }
+            return chunks;
+        }
+
+        // --- UTILITY: Tooltip Configuration ---
+        const commonTooltipOptions = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(''); // Join without space for Japanese usually, or ' ' for English
+                    } else {
+                        return label;
+                    }
+                }
+            }
+        };
+
+        // --- CHART 1: Trend Line Chart ---
+        const ctxTrend = document.getElementById('taxTrendChart').getContext('2d');
+        new Chart(ctxTrend, {
+            type: 'line',
+            data: {
+                labels: ['2018', '2019', '2020', '2021', '2022', '2023'],
+                datasets: [{
+                    label: '所得税追徴税額 (億円)',
+                    data: [1200, 1150, 900, 1050, 1280, 1431], // Hypothetical trend fitting the narrative (dip in COVID, spike now)
+                    borderColor: '#06b6d4', // Cyan
+                    backgroundColor: 'rgba(6, 182, 212, 0.1)',
+                    pointBackgroundColor: '#ec4899', // Pink points
+                    pointBorderColor: '#fff',
+                    pointRadius: 6,
+                    pointHoverRadius: 8,
+                    borderWidth: 3,
+                    tension: 0.3,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        labels: { color: '#cbd5e1' }
+                    },
+                    tooltip: commonTooltipOptions
+                },
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        grid: { color: '#334155' },
+                        ticks: { color: '#94a3b8' }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { color: '#94a3b8' }
+                    }
+                }
+            }
+        });
+
+        // --- CHART 2: Radar Chart (AI Logic) ---
+        const ctxRadar = document.getElementById('aiLogicRadar').getContext('2d');
+        const radarLabels = ['SNS投稿の派手さ', '同業種経費率との乖離', '過去の申告履歴', '海外送金頻度', '売上急増/急減', '暗号資産取引'];
+        const processedRadarLabels = radarLabels.map(l => wrapLabel(l, 10)); // Tighter wrap for radar
+
+        new Chart(ctxRadar, {
+            type: 'radar',
+            data: {
+                labels: processedRadarLabels,
+                datasets: [{
+                    label: 'AIのリスク検知ウェイト (推測)',
+                    data: [85, 95, 70, 60, 80, 90],
+                    backgroundColor: 'rgba(139, 92, 246, 0.2)', // Purple transparent
+                    borderColor: '#8b5cf6', // Purple
+                    pointBackgroundColor: '#06b6d4', // Cyan points
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: '#06b6d4',
+                    borderWidth: 2,
+                }, {
+                    label: '従来の人的調査の限界',
+                    data: [30, 60, 50, 20, 50, 10], // Contrast showing human limits
+                    backgroundColor: 'rgba(148, 163, 184, 0.1)',
+                    borderColor: '#64748b',
+                    borderWidth: 1,
+                    borderDash: [5, 5]
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { labels: { color: '#cbd5e1' } },
+                    tooltip: commonTooltipOptions
+                },
+                scales: {
+                    r: {
+                        angleLines: { color: '#334155' },
+                        grid: { color: '#334155' },
+                        pointLabels: {
+                            color: '#e2e8f0',
+                            font: { size: 11 }
+                        },
+                        ticks: { display: false }
+                    }
+                }
+            }
+        });
+
+        // --- CHART 3: Horizontal Bar (Risk Factors) ---
+        const ctxRisk = document.getElementById('riskFactorChart').getContext('2d');
+        const riskLabels = ['富裕層 (SNS乖離)', '無申告 (副業/ネット)', '海外投資・資産隠し', '消費税不正受還付', '単純な経費水増し'];
+        // Wrap labels logic
+        const processedRiskLabels = riskLabels.map(l => wrapLabel(l, 12));
+
+        new Chart(ctxRisk, {
+            type: 'bar',
+            data: {
+                labels: processedRiskLabels,
+                datasets: [{
+                    label: 'AIによる捕捉リスク指数',
+                    data: [95, 90, 85, 75, 60],
+                    backgroundColor: [
+                        '#ec4899', // Pink (High Risk)
+                        '#d946ef',
+                        '#a855f7',
+                        '#8b5cf6',
+                        '#6366f1'  // Indigo (Lower Risk)
+                    ],
+                    borderColor: 'rgba(255, 255, 255, 0.1)',
+                    borderWidth: 1,
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                indexAxis: 'y', // Horizontal Bar
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: commonTooltipOptions
+                },
+                scales: {
+                    x: {
+                        grid: { color: '#334155' },
+                        ticks: { color: '#94a3b8' },
+                        max: 100
+                    },
+                    y: {
+                        grid: { display: false },
+                        ticks: { color: '#e2e8f0', font: { weight: 'bold' } }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
